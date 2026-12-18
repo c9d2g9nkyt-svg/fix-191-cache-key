@@ -304,7 +304,9 @@ def generate_features_batch(
     batch_responses: Dict[int, Dict[str, Any]] = {}
     failed_rows: List[int] = []
     replaced_values: Dict[int, Dict[str, str]] = {}
-
+    
+    cache_changed = False
+    
     for batch_start in iterator:
         batch_indices = indices_to_process[batch_start: batch_start + batch_size]
         batch_texts = [texts[index] for index in batch_indices]
@@ -344,7 +346,7 @@ def generate_features_batch(
             )
             responses = [{}] * len(batch_texts)
 
-        cache_changed = False
+        
         for local_pos, global_index in enumerate(batch_indices):
             parsed = responses[local_pos]
             replaced: Dict[str, str] = {}
